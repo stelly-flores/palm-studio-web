@@ -1,0 +1,481 @@
+/* Global Styles & Variables */
+:root {
+    --text-color: #2c2c2c;
+    --bg-color: #f9f9f7; /* Stone beige/off-white */
+    --accent-color: #4a5d4e; /* Deep moss green */
+    --secondary-color: #8c8c88; /* Muted gray */
+    --white: #ffffff;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+    --spacing-unit: 1rem;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--text-color);
+    color: var(--white);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    border: 1px solid var(--text-color);
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--text-color);
+    color: var(--white);
+}
+
+/* Header */
+header {
+    padding: 1.5rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(249, 249, 247, 0.95);
+    backdrop-filter: blur(5px);
+    transition: var(--transition);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links li a {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-links li a:hover {
+    color: var(--accent-color);
+}
+
+.nav-icons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); /* Ecological/Clean placeholder */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-content {
+    color: var(--white);
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.hero .btn {
+    background-color: var(--white);
+    color: var(--text-color);
+    border-color: var(--white);
+}
+
+.hero .btn:hover {
+    background-color: transparent;
+    color: var(--white);
+}
+
+/* Brand Showcase Section */
+.brands-section {
+    padding: 8rem 0;
+    position: relative;
+    background-color: var(--white);
+}
+
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 4rem 2rem;
+    margin-top: 5rem;
+    text-align: center;
+}
+
+.brand-item {
+    padding: 2rem;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.brand-item:hover {
+    border-color: rgba(74, 93, 78, 0.2);
+}
+
+.brand-item h3 {
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.brand-desc {
+    font-size: 0.95rem;
+    color: var(--secondary-color);
+    font-style: italic;
+}
+
+.brand-integrity-note {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    max-width: 600px;
+    margin: 0 auto;
+    font-style: italic;
+}
+
+/* Mission / Sustainability Core */
+.mission {
+    padding: 8rem 0;
+    background-color: #f1f1ef;
+}
+
+.mission-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4rem;
+}
+
+.mission-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.mission-text .subtitle {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.mission-text h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+    line-height: 1.1;
+}
+
+.mission-text p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+.mission-stats {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border-left: 1px solid rgba(0,0,0,0.1);
+    padding-left: 3rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    color: var(--accent-color);
+    line-height: 1;
+}
+
+.stat-label {
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+}
+
+@media (max-width: 768px) {
+    .mission-layout {
+        flex-direction: column;
+    }
+    .mission-stats {
+        border-left: none;
+        padding-left: 0;
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+    }
+    .stat-number {
+        font-size: 2.5rem;
+    }
+}
+
+/* Visit Us / Location Section */
+.visit-section {
+    padding: 8rem 0;
+    background-color: var(--white);
+}
+
+.visit-layout {
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+}
+
+.visit-image {
+    flex: 1;
+    min-width: 300px;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+}
+
+.visit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.visit-section:hover .visit-image img {
+    transform: scale(1.03);
+}
+
+.visit-info {
+    flex: 1;
+    min-width: 300px;
+    padding-left: 2rem;
+}
+
+.visit-info .subtitle {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.visit-info h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+}
+
+.visit-info h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.visit-info p {
+    margin-bottom: 2rem;
+    color: #555;
+}
+
+.address-block, .hours-block {
+    margin-bottom: 2rem;
+    border-left: 2px solid var(--accent-color);
+    padding-left: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .visit-layout {
+        flex-direction: column-reverse; /* Info on top of image on mobile */
+        gap: 3rem;
+    }
+    .visit-info {
+        padding-left: 0;
+        text-align: center;
+    }
+    .address-block, .hours-block {
+        border-left: none;
+        padding-left: 0;
+        border-top: 2px solid var(--accent-color);
+        padding-top: 1rem;
+        display: inline-block;
+        width: 100%;
+    }
+}
+
+/* Footer */
+footer {
+    background-color: #222;
+    color: #fff;
+    padding: 4rem 0 2rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-col h4 {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-col ul li a {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.footer-col ul li a:hover {
+    color: #fff;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.newsletter-form input {
+    padding: 0.8rem;
+    background: transparent;
+    border: 1px solid #444;
+    color: #fff;
+    width: 100%;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #333;
+    padding-top: 2rem;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .nav-links {
+        display: none; /* Hide for simplicity, would add JS toggle in real app */
+    }
+    
+    .features {
+        flex-direction: column;
+        gap: 2rem;
+    }
+}
